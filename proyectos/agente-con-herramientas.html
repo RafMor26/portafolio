@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agente con herramientas y MCP — Rafael</title>
+  <meta name="description" content="Case study: agente LLM que decide entre buscar, ejecutar código o consultar una base de datos, con trazas de razonamiento y manejo de errores.">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand">Rafael<span style="color: var(--accent);">.ai</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#proyectos">Proyectos</a></li>
+        <li><a href="../index.html#stack">Stack</a></li>
+        <li><a href="../index.html#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="case-header">
+    <div class="container">
+      <a href="../index.html#proyectos" class="back">← Volver a proyectos</a>
+      <h1>Agente con herramientas y MCP</h1>
+      <p class="impact">
+        Un agente que decide cuándo buscar, cuándo ejecutar código y cuándo consultar la
+        base de datos — y que muestra ese razonamiento. La confiabilidad (qué pasa cuando
+        una herramienta falla) se trata como característica de primer nivel, no como
+        afterthought.
+      </p>
+      <div class="meta">
+        <span class="badge badge-wip">En desarrollo</span>
+        <span class="tag">Python</span><span class="tag">LangGraph</span>
+        <span class="tag">MCP</span><span class="tag">Claude API</span>
+        <span class="tag">Streamlit</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container case-body">
+
+    <h2>Problema</h2>
+    <p>
+      Un LLM solo puede razonar sobre lo que tiene en contexto. Para tareas reales necesita
+      actuar: buscar información actualizada, ejecutar código para calcular, consultar
+      datos estructurados. El reto de ingeniería no es conectar herramientas — eso lo hace
+      cualquier tutorial — sino que el agente <em>elija bien</em> cuál usar, y que el
+      sistema se comporte de forma predecible cuando algo falla.
+    </p>
+    <div class="placeholder">
+      Definir el caso de uso concreto del agente (qué tarea resuelve y para quién) y la
+      lista final de herramientas expuestas, incluyendo cuáles se sirven vía MCP.
+    </div>
+
+    <h2>Solución / Arquitectura</h2>
+    <p>Flujo de decisión del agente en cada turno:</p>
+    <div class="pipeline">
+      <span class="step">Pregunta del usuario</span><span class="arrow">→</span>
+      <span class="step">LLM razona</span><span class="arrow">→</span>
+      <span class="step">¿Buscar / código / BD?</span><span class="arrow">→</span>
+      <span class="step">Ejecuta herramienta</span><span class="arrow">→</span>
+      <span class="step">Observa resultado</span><span class="arrow">→</span>
+      <span class="step">Responde o itera</span>
+    </div>
+    <ul>
+      <li><strong>LangGraph y no un loop a mano:</strong> el grafo hace explícitos los
+        estados y transiciones del agente, lo que facilita trazar y testear cada rama de
+        decisión.</li>
+      <li><strong>MCP para exponer herramientas:</strong> protocolo estándar en lugar de
+        integraciones ad-hoc; las herramientas quedan reutilizables fuera de este agente.</li>
+      <li><strong>Manejo de errores por diseño:</strong> timeout y reintento por
+        herramienta, y una rama explícita de "herramienta falló" en la que el agente
+        informa la falla o intenta un camino alternativo — nunca inventa el resultado.</li>
+    </ul>
+
+    <h2>Implementación</h2>
+    <div class="placeholder">
+      Detalle de implementación: definición del grafo, prompts de sistema por nodo,
+      política de reintentos, y enlace al repositorio con instrucciones para correrlo.
+    </div>
+
+    <h2>Resultados medibles</h2>
+    <p>
+      Lo que más convence en un agente no es la descripción en prosa sino la
+      <strong>traza real de una ejecución</strong>: la pregunta, cada decisión del agente
+      con su justificación, la herramienta elegida y el resultado observado.
+    </p>
+    <div class="placeholder">
+      Incluir una traza real de ejecución (idealmente una donde el agente descarta una
+      herramienta y elige otra, y una donde una herramienta falla y el agente lo maneja).
+      Añadir métricas: tasa de selección correcta de herramienta sobre un set de pruebas,
+      y comportamiento ante fallas inyectadas.
+    </div>
+
+    <h2>Qué haría distinto</h2>
+    <div class="placeholder">
+      Completar al cerrar el proyecto: decisiones que repetiría, qué falló y qué cambiaría
+      con lo aprendido.
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Rafael — <a href="../index.html">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

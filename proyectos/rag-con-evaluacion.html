@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema RAG con evaluación cuantitativa — Rafael</title>
+  <meta name="description" content="Case study: sistema RAG sobre documentación técnica con evaluación de retrieval y generación usando Ragas.">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand">Rafael<span style="color: var(--accent);">.ai</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#proyectos">Proyectos</a></li>
+        <li><a href="../index.html#stack">Stack</a></li>
+        <li><a href="../index.html#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="case-header">
+    <div class="container">
+      <a href="../index.html#proyectos" class="back">← Volver a proyectos</a>
+      <h1>Sistema RAG con evaluación cuantitativa</h1>
+      <p class="impact">
+        Asistente de preguntas y respuestas sobre documentación técnica. El diferencial no
+        es que responda: es el pipeline de evaluación que demuestra con números cuánto
+        mejora (o empeora) cada cambio de diseño.
+      </p>
+      <div class="meta">
+        <span class="badge badge-wip">En desarrollo — arquitectura definida</span>
+        <span class="tag">Python</span><span class="tag">LangChain</span>
+        <span class="tag">Chroma</span><span class="tag">Groq</span>
+        <span class="tag">Ragas</span><span class="tag">Streamlit</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container case-body">
+
+    <h2>Problema</h2>
+    <p>
+      Buscar en documentación técnica extensa es lento y la búsqueda por palabras clave
+      falla cuando la pregunta no usa los mismos términos que el documento. Un RAG resuelve
+      eso — pero el error típico de portafolio es "RAG que responde sobre PDFs" sin decir
+      sobre qué documentos, para quién, ni cómo se sabe que responde bien.
+    </p>
+    <div class="placeholder">
+      Definir el corpus concreto y el usuario objetivo (ej. "documentación oficial de X
+      para estudiantes del curso Y"). Ser específico sobre qué documentos y para quién.
+    </div>
+
+    <h2>Solución / Arquitectura</h2>
+    <p>El pipeline completo, de documento a respuesta:</p>
+    <div class="pipeline">
+      <span class="step">Documento</span><span class="arrow">→</span>
+      <span class="step">Chunking</span><span class="arrow">→</span>
+      <span class="step">Embedding</span><span class="arrow">→</span>
+      <span class="step">Chroma</span><span class="arrow">→</span>
+      <span class="step">Retrieval</span><span class="arrow">→</span>
+      <span class="step">LLM (Groq)</span><span class="arrow">→</span>
+      <span class="step">Respuesta</span>
+    </div>
+    <p>Decisiones de arquitectura y su porqué:</p>
+    <ul>
+      <li><strong>Chroma y no Pinecone:</strong> corpus pequeño-mediano, ejecución local sin
+        costo ni dependencia de un servicio externo; la persistencia en disco basta para
+        este caso de uso.</li>
+      <li><strong>Groq como proveedor de inferencia:</strong> latencia baja y tier gratuito
+        suficiente para desarrollo y demo.</li>
+      <li><strong>Streamlit para la demo:</strong> la interfaz no es el proyecto; una demo
+        usable en una tarde deja el tiempo para lo que sí diferencia: la evaluación.</li>
+    </ul>
+
+    <h2>Implementación</h2>
+    <div class="placeholder">
+      Detalle de implementación: estrategia de chunking elegida (tamaño, overlap), modelo
+      de embeddings, parámetros de retrieval (k, umbral), y enlace al repositorio con
+      instrucciones para correrlo localmente.
+    </div>
+
+    <h2>Resultados medibles</h2>
+    <p>
+      Evaluación en dos capas con Ragas: <strong>retrieval</strong> (precisión de los
+      chunks recuperados / recall@k) y <strong>generación</strong> (fidelidad al contexto y
+      relevancia de la respuesta). La tabla compara el sistema antes y después de un ajuste
+      concreto:
+    </p>
+    <table>
+      <thead>
+        <tr><th>Métrica</th><th>Antes del ajuste</th><th>Después del ajuste</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Context precision (retrieval)</td><td>—</td><td class="better">—</td></tr>
+        <tr><td>Faithfulness (generación)</td><td>—</td><td class="better">—</td></tr>
+        <tr><td>Answer relevancy (generación)</td><td>—</td><td class="better">—</td></tr>
+      </tbody>
+    </table>
+    <div class="placeholder">
+      Completar la tabla con los números reales del experimento (ej. cambio de estrategia
+      de chunking o de modelo de embeddings). Regla del sitio: número concreto o no se
+      incluye.
+    </div>
+
+    <h2>Qué haría distinto</h2>
+    <div class="placeholder">
+      Completar al cerrar el proyecto: qué decisiones repetiría, qué falló en el camino y
+      qué cambiaría con lo aprendido. Esta sección es deliberadamente honesta — genera más
+      confianza que aparentar pulido total.
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Rafael — <a href="../index.html">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

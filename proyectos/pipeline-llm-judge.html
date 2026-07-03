@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipeline de evaluación con LLM-as-judge — Rafael</title>
+  <meta name="description" content="Case study: pipeline de evaluación con dataset dorado, juez LLM con rúbrica explícita y calibración contra evaluación humana.">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand">Rafael<span style="color: var(--accent);">.ai</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#proyectos">Proyectos</a></li>
+        <li><a href="../index.html#stack">Stack</a></li>
+        <li><a href="../index.html#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="case-header">
+    <div class="container">
+      <a href="../index.html#proyectos" class="back">← Volver a proyectos</a>
+      <h1>Pipeline de evaluación con LLM-as-judge</h1>
+      <p class="impact">
+        Un juez LLM sin validación de calibración es una caja negra. Este pipeline se
+        construye alrededor de dos activos: un dataset dorado validado a mano y el
+        porcentaje de acuerdo entre el juez y la evaluación humana.
+      </p>
+      <div class="meta">
+        <span class="badge badge-wip">En desarrollo</span>
+        <span class="tag">Python</span><span class="tag">Claude API</span>
+        <span class="tag">LLM-as-judge</span><span class="tag">Golden dataset</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container case-body">
+
+    <h2>Problema</h2>
+    <p>
+      Cuando cambias algo en un sistema con LLMs — un prompt, un modelo, un parámetro de
+      retrieval — ¿cómo sabes que mejoró y no solo que cambió? Evaluar a mano cada versión
+      no escala. Un LLM puede actuar como juez automático, pero solo es útil si se puede
+      demostrar que juzga parecido a como juzgaría un humano.
+    </p>
+
+    <h2>Solución / Arquitectura</h2>
+    <div class="pipeline">
+      <span class="step">Dataset dorado</span><span class="arrow">→</span>
+      <span class="step">Sistema a evaluar</span><span class="arrow">→</span>
+      <span class="step">Respuestas generadas</span><span class="arrow">→</span>
+      <span class="step">Juez LLM + rúbrica</span><span class="arrow">→</span>
+      <span class="step">Scores + reporte</span>
+    </div>
+    <p>Los tres componentes que hacen que esto sea ingeniería y no una demo:</p>
+    <ul>
+      <li><strong>Dataset dorado:</strong> pares pregunta/respuesta de referencia,
+        documentando de dónde salieron y cómo se validaron. Es el activo central del
+        proyecto.</li>
+      <li><strong>Rúbrica explícita del juez:</strong> criterios concretos y publicados
+        (no un "evalúa si es buena respuesta" genérico), con ejemplos de cada nivel de la
+        escala.</li>
+      <li><strong>Calibración contra humano:</strong> un subconjunto se evalúa a mano y se
+        mide el porcentaje de acuerdo juez–humano. Ese número es lo que da (o quita)
+        credibilidad a todo lo demás.</li>
+    </ul>
+
+    <h2>Implementación</h2>
+    <div class="placeholder">
+      Documentar: cuántos pares tiene el dataset dorado, de dónde salieron y cómo se
+      validaron; la rúbrica completa del juez; y el enlace al repositorio con instrucciones
+      para correr el pipeline.
+    </div>
+
+    <h2>Resultados medibles</h2>
+    <table>
+      <thead>
+        <tr><th>Métrica</th><th>Valor</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Tamaño del dataset dorado (pares P/R)</td><td>—</td></tr>
+        <tr><td>Acuerdo juez LLM vs. evaluación humana</td><td class="better">—</td></tr>
+        <tr><td>Regresiones detectadas por el juez</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="placeholder">
+      Completar con los números reales. Incluir además un caso concreto donde el juez
+      detectó una regresión que a simple vista habría pasado desapercibida — es el mejor
+      argumento de que el pipeline sirve.
+    </div>
+
+    <h2>Qué haría distinto</h2>
+    <div class="placeholder">
+      Completar al cerrar el proyecto: decisiones que repetiría, qué falló y qué cambiaría
+      con lo aprendido (ej. sesgo del juez hacia respuestas largas, costo de calibración,
+      etc.).
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Rafael — <a href="../index.html">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

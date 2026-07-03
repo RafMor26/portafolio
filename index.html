@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rafael — AI Engineer</title>
+  <meta name="description" content="Construyo sistemas de IA con LLMs: RAG, agentes y evaluación. Portafolio de proyectos end-to-end con métricas reales.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">Rafael<span style="color: var(--accent);">.ai</span></a>
+      <ul class="nav-links">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <p class="kicker">// AI Engineer en formación</p>
+      <h1>Construyo sistemas de IA con LLMs:<br><span class="accent">RAG, agentes y evaluación</span></h1>
+      <p class="sub">
+        Proyectos end-to-end con demo, código abierto y resultados medibles.
+        No tutoriales: sistemas diseñados, evaluados y documentados con criterio de ingeniería.
+      </p>
+      <div class="btn-row">
+        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+        <a href="#contacto" class="btn btn-ghost">Contactar</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="sobre-mi" class="about">
+    <div class="container">
+      <h2 class="section-title">Sobre mí</h2>
+      <p>
+        Soy Rafael, estudiante de tercer año de ingeniería y me estoy especializando en
+        construir aplicaciones sobre modelos de lenguaje: sistemas RAG, agentes con
+        herramientas y pipelines de evaluación. Me interesa la parte del trabajo donde la
+        IA deja de ser demo y empieza a ser sistema: cómo se mide, cómo falla y cómo se
+        hace confiable.
+      </p>
+      <p>
+        Mi filosofía de trabajo es <strong>entender antes que copiar</strong>. Puedo pegar
+        código de un tutorial como cualquiera; lo que practico deliberadamente es poder
+        explicar cada decisión de arquitectura de mis proyectos — por qué esta base
+        vectorial y no otra, por qué este tamaño de chunk, cómo sé que un cambio mejoró el
+        sistema y no solo lo cambió. Si no puedo defender una decisión, no la incluyo.
+      </p>
+      <p>
+        Ahora mismo estoy construyendo los tres proyectos de abajo. Están en distintas
+        etapas y lo digo tal cual: prefiero mostrar el plan y el progreso real antes que
+        aparentar un pulido que todavía no existe.
+      </p>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="container">
+      <h2 class="section-title">Proyectos destacados</h2>
+      <p class="section-lead">
+        Cada proyecto sigue el mismo estándar: problema real, arquitectura justificada,
+        resultados medibles y un case study honesto de qué funcionó y qué no.
+      </p>
+
+      <div class="projects-grid">
+
+        <article class="card">
+          <span class="badge badge-wip">En desarrollo — arquitectura definida</span>
+          <h3><a href="proyectos/rag-con-evaluacion.html">Sistema RAG con evaluación cuantitativa</a></h3>
+          <p class="impact">
+            Asistente de preguntas y respuestas sobre documentación técnica, con pipeline de
+            evaluación de retrieval y generación (fidelidad y relevancia) usando Ragas.
+            El objetivo no es que responda: es poder demostrar con números que responde bien.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">LangChain</span>
+            <span class="tag">Chroma</span><span class="tag">Groq</span>
+            <span class="tag">Ragas</span><span class="tag">Streamlit</span>
+          </div>
+          <div class="card-links">
+            <a href="proyectos/rag-con-evaluacion.html">Case study →</a>
+            <span class="disabled">Demo (próximamente)</span>
+            <span class="disabled">Repo (próximamente)</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-wip">En desarrollo</span>
+          <h3><a href="proyectos/agente-con-herramientas.html">Agente con herramientas y MCP</a></h3>
+          <p class="impact">
+            Agente que decide entre buscar, ejecutar código o consultar una base de datos,
+            con trazas de razonamiento visibles y manejo de errores como característica de
+            primer nivel: qué pasa cuando una herramienta falla no es un afterthought.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">LangGraph</span>
+            <span class="tag">MCP</span><span class="tag">Claude API</span>
+            <span class="tag">Streamlit</span>
+          </div>
+          <div class="card-links">
+            <a href="proyectos/agente-con-herramientas.html">Case study →</a>
+            <span class="disabled">Demo (próximamente)</span>
+            <span class="disabled">Repo (próximamente)</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-wip">En desarrollo</span>
+          <h3><a href="proyectos/pipeline-llm-judge.html">Pipeline de evaluación con LLM-as-judge</a></h3>
+          <p class="impact">
+            Dataset dorado construido y validado a mano, un juez LLM con rúbrica explícita,
+            y la métrica que lo hace creíble: el porcentaje de acuerdo entre el juez y la
+            evaluación humana. Un juez sin calibración es una caja negra; este no lo es.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Claude API</span>
+            <span class="tag">LLM-as-judge</span><span class="tag">Golden dataset</span>
+          </div>
+          <div class="card-links">
+            <a href="proyectos/pipeline-llm-judge.html">Case study →</a>
+            <span class="disabled">Demo (próximamente)</span>
+            <span class="disabled">Repo (próximamente)</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-plan">Proyecto bonus — planificado</span>
+          <h3>Detección de anomalías en tráfico de red</h3>
+          <p class="impact">
+            Cruce de dominios: networking + ML clásico. Detección de patrones anómalos en
+            tráfico de red con modelos no supervisados. La mayoría de los portafolios de AI
+            Engineer solo tienen LLMs; este es el diferenciador.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">scikit-learn</span>
+            <span class="tag">Networking</span><span class="tag">ML clásico</span>
+          </div>
+          <div class="card-links">
+            <span class="disabled">Case study (planificado)</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="container">
+      <h2 class="section-title">Stack técnico</h2>
+      <p class="section-lead">Agrupado por función: qué uso para qué.</p>
+
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Lenguajes</h3>
+          <ul><li><span class="tag">Python</span></li></ul>
+        </div>
+        <div class="stack-group">
+          <h3>LLM / Orquestación</h3>
+          <ul>
+            <li><span class="tag">Groq</span></li>
+            <li><span class="tag">Claude API</span></li>
+            <li><span class="tag">OpenAI API</span></li>
+            <li><span class="tag">LangChain</span></li>
+            <li><span class="tag">LangGraph</span></li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>Datos</h3>
+          <ul><li><span class="tag">Chroma</span></li></ul>
+        </div>
+        <div class="stack-group">
+          <h3>Evaluación</h3>
+          <ul>
+            <li><span class="tag">Ragas</span></li>
+            <li><span class="tag">TruLens</span></li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>Producto</h3>
+          <ul><li><span class="tag">Streamlit</span></li></ul>
+        </div>
+        <div class="stack-group">
+          <h3>Infra</h3>
+          <ul>
+            <li><span class="tag">GitHub</span></li>
+            <li><span class="tag">Azure</span></li>
+            <li><span class="tag">Docker</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-lead">Sin formularios. Escríbeme directo.</p>
+      <div class="contact-row">
+        <a href="mailto:rm434308@gmail.com" class="btn btn-primary">rm434308@gmail.com</a>
+        <a href="https://github.com/RafMor26" class="btn btn-ghost">GitHub</a>
+        <a href="https://www.linkedin.com/in/TU-USUARIO" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Rafael — Hecho a mano con HTML y CSS. Sin frameworks, sin plantilla.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
